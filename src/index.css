@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-midnight: #06050a;
+    --bg-burgundy: #1b0a14;
+    --accent-rose: #f28ba8;
+    --accent-lavender: #cbb6f8;
+    --accent-gold: #eec887;
+    --text-primary: #faf4f6;
+    --text-muted: #c9b9c2;
+  }
+
+  html {
+    background-color: #06050a;
+    color: #faf4f6;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #06050a;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+}
+
+.font-letter {
+  font-family: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-12px) translateX(4px);
+  }
+}
+
+@keyframes driftClouds {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes flickerFlame {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scaleY(1.08) scaleX(0.94) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.94) scaleX(1.04) rotate(-2deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-38px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes heartRise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-110px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translateY(105vh) translateX(48px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseHeartSoft {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 12px rgba(242, 139, 168, 0.45));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 26px rgba(242, 139, 168, 0.8));
+  }
+}
+
+@keyframes balloonBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+@keyframes waterShimmer {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-clouds {
+  animation: driftClouds 26s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flickerFlame 1.4s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+.animate-heart-rise {
+  animation: heartRise 4.2s ease-out infinite;
+}
+
+.animate-petal {
+  animation: petalFall linear infinite;
+}
+
+.animate-heart-pulse {
+  animation: pulseHeartSoft 2.6s ease-in-out infinite;
+}
+
+.animate-balloon {
+  animation: balloonBob 5.5s ease-in-out infinite;
+}
+
+.animate-water {
+  animation: waterShimmer 4s ease-in-out infinite;
+}
+
+/* 3D Card Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-clouds,
+  .animate-flame,
+  .animate-heart-rise,
+  .animate-petal,
+  .animate-heart-pulse,
+  .animate-balloon,
+  .animate-water {
+    animation: none !important;
+  }
+}

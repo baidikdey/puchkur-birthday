@@ -1,0 +1,6 @@
+{
+  "name": "A Universe Made Just For Ruhi",
+  "description": "A romantic starlit birthday universe created exclusively for Ruhi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
