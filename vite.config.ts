@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/puchkur-birthday/',
     plugins: [
       react(),
       tailwindcss(),
@@ -48,7 +49,4 @@ export default defineConfig(() => {
     },
   };
 });
-export default defineConfig(() => {
-  return {
-    base: '/puchkur-birthday/',
-    plugins: [
+
