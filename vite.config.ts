@@ -48,7 +48,7 @@ export default defineConfig(() => {
     },
   };
 });
-export default defineConfig({
-  base: '/birthday-wish/',
-  plugins: [react()],
-})
+export default defineConfig(() => {
+  return {
+    base: '/puchkur-birthday/',
+    plugins: [
